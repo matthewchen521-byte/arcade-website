@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tetris &mdash; Neon Arcade</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a href="../index.html" class="logo">🕹️ NEON ARCADE</a>
+  <span class="game-title">🧱 TETRIS</span>
+  <a href="../index.html" class="back-link">← BACK</a>
+</header>
+
+<main>
+  <div class="game-page">
+    <div class="game-stage">
+      <canvas id="game" width="300" height="600"></canvas>
+      <div class="overlay" id="startOverlay">
+        <h2>TETRIS</h2>
+        <div class="mode-select" id="modeSelect"></div>
+        <p class="mode-desc" id="modeDesc"></p>
+        <button class="btn" style="--c:#00f6ff" id="startBtn">PLAY</button>
+      </div>
+      <div class="overlay hidden" id="overOverlay">
+        <h2 id="overTitle">GAME OVER</h2>
+        <p id="finalScore">Score: 0</p>
+        <button class="btn" style="--c:#00f6ff" id="restartBtn">PLAY AGAIN</button>
+        <button class="change-mode-link" id="changeModeBtn">change mode</button>
+      </div>
+    </div>
+
+    <aside>
+      <div class="panel">
+        <h3>NEXT</h3>
+        <canvas id="next" width="120" height="80" style="display:block;margin:0 auto;background:#000;border-radius:6px;"></canvas>
+      </div>
+      <div class="panel">
+        <h3>STATS</h3>
+        <div class="stat-row"><span>SCORE</span><span id="score">0</span></div>
+        <div class="stat-row"><span>HIGH SCORE</span><span id="highScore">0</span></div>
+        <div class="stat-row"><span>LINES</span><span id="lines">0</span></div>
+        <div class="stat-row"><span>LEVEL</span><span id="level">1</span></div>
+        <div class="stat-row"><span>TIME</span><span id="time">0:00</span></div>
+        <div class="stat-row"><span>MODE</span><span id="modeLabel">Marathon</span></div>
+        <button class="panel-btn" id="pauseBtn">PAUSE</button>
+      </div>
+      <div class="panel">
+        <h3>CONTROLS</h3>
+        <ul class="controls-list">
+          <li><span class="key">←</span><span class="key">→</span> move</li>
+          <li><span class="key">↑</span> rotate</li>
+          <li><span class="key">↓</span> soft drop</li>
+          <li><span class="key">Space</span> hard drop</li>
+          <li><span class="key">P</span> pause</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer>Clear horizontal lines to score. Speed increases every level.</footer>
+
+<script src="../js/tetris.js"></script>
+</body>
+</html>

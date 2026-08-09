@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sword Duel &mdash; Neon Arcade</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a href="../index.html" class="logo">🕹️ NEON ARCADE</a>
+  <span class="game-title">⚔️ SWORD DUEL</span>
+  <a href="../index.html" class="back-link">← BACK</a>
+</header>
+
+<main>
+  <div class="game-page">
+    <div class="game-stage">
+      <canvas id="game" width="480" height="320"></canvas>
+      <div class="overlay" id="startOverlay">
+        <h2>SWORD DUEL</h2>
+        <span class="mode-tag" style="--c:#ff9f1c;">2 PLAYER LOCAL</span>
+        <div class="mode-select" id="modeSelect"></div>
+        <p class="mode-desc" id="modeDesc"></p>
+
+        <div class="char-select-row">
+          <div class="char-select-col">
+            <div class="char-select-label" style="color:#00f6ff;">PLAYER 1</div>
+            <div class="char-grid" id="p1CharGrid"></div>
+          </div>
+          <div class="char-select-col">
+            <div class="char-select-label" style="color:#ff2e88;">PLAYER 2</div>
+            <div class="char-grid" id="p2CharGrid"></div>
+          </div>
+        </div>
+        <p class="mode-desc" id="charDesc" style="min-height:3.2em;"></p>
+
+        <button class="btn" style="--c:#ff9f1c" id="startBtn">FIGHT</button>
+      </div>
+      <div class="overlay hidden" id="overOverlay">
+        <h2 id="overTitle">GAME OVER</h2>
+        <p id="finalScore">0 : 0</p>
+        <button class="btn" style="--c:#ff9f1c" id="restartBtn">REMATCH</button>
+        <button class="change-mode-link" id="changeModeBtn">change loadout</button>
+      </div>
+    </div>
+
+    <aside>
+      <div class="panel">
+        <h3>MATCH</h3>
+        <div class="stat-row"><span>PLAYER 1</span><span id="score1">0</span></div>
+        <div class="stat-row"><span>PLAYER 2</span><span id="score2">0</span></div>
+        <div class="stat-row"><span>ROUND</span><span id="round">1</span></div>
+        <div class="stat-row"><span>FIGHTERS</span><span id="fightersLabel">Knight vs Ninja</span></div>
+        <div class="stat-row"><span>MODE</span><span id="modeLabel">Classic</span></div>
+        <button class="panel-btn" id="pauseBtn">PAUSE</button>
+      </div>
+      <div class="panel">
+        <h3>CONTROLS</h3>
+        <ul class="controls-list">
+          <li style="color:#00f6ff;">PLAYER 1 (cyan)</li>
+          <li><span class="key">A</span><span class="key">D</span> move</li>
+          <li><span class="key">W</span> attack &nbsp; <span class="key">S</span> block</li>
+          <li><span class="key">E</span> special</li>
+          <li style="color:#ff2e88;">PLAYER 2 (pink)</li>
+          <li><span class="key">←</span><span class="key">→</span> move</li>
+          <li><span class="key">↑</span> attack &nbsp; <span class="key">↓</span> block</li>
+          <li><span class="key">Enter</span> special</li>
+          <li><span class="key">P</span> pause</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer>Every fighter has a unique special move. Blocking negates all damage but locks you in place. First to 2 round wins takes the match.</footer>
+
+<script src="../js/duel.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Snake &mdash; Neon Arcade</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a href="../index.html" class="logo">🕹️ NEON ARCADE</a>
+  <span class="game-title">🐍 SNAKE</span>
+  <a href="../index.html" class="back-link">← BACK</a>
+</header>
+
+<main>
+  <div class="game-page">
+    <div class="game-stage">
+      <canvas id="game" width="400" height="400"></canvas>
+      <div class="overlay" id="startOverlay">
+        <h2>SNAKE</h2>
+        <div class="mode-select" id="modeSelect"></div>
+        <p class="mode-desc" id="modeDesc"></p>
+        <button class="btn" style="--c:#39ff14" id="startBtn">PLAY</button>
+      </div>
+      <div class="overlay hidden" id="overOverlay">
+        <h2>GAME OVER</h2>
+        <p id="finalScore">Score: 0</p>
+        <button class="btn" style="--c:#39ff14" id="restartBtn">PLAY AGAIN</button>
+        <button class="change-mode-link" id="changeModeBtn">change mode</button>
+      </div>
+    </div>
+
+    <aside>
+      <div class="panel">
+        <h3>STATS</h3>
+        <div class="stat-row"><span>SCORE</span><span id="score">0</span></div>
+        <div class="stat-row"><span>HIGH SCORE</span><span id="highScore">0</span></div>
+        <div class="stat-row"><span>LENGTH</span><span id="length">1</span></div>
+        <div class="stat-row"><span>MODE</span><span id="modeLabel">Classic</span></div>
+        <button class="panel-btn" id="pauseBtn">PAUSE</button>
+      </div>
+      <div class="panel">
+        <h3>CONTROLS</h3>
+        <ul class="controls-list">
+          <li><span class="key">↑↓←→</span> or <span class="key">WASD</span> move</li>
+          <li><span class="key">P</span> pause</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer>Eat the food, avoid the walls and yourself.</footer>
+
+<script src="../js/snake.js"></script>
+</body>
+</html>
