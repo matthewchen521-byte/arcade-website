@@ -41,6 +41,8 @@
 
   let snake, dir, nextDir, food, score, speedMs, running, paused, loopTimer, gameOver, obstacles;
 
+  function sfx(name) { if (window.ArcadeSound) ArcadeSound.sfx[name](); }
+
   function buildModeSelect() {
     modeSelectEl.innerHTML = '';
     MODES.forEach(m => {
@@ -97,6 +99,7 @@
     paused = false;
     pauseBtn.textContent = 'PAUSE';
     clearTimeout(loopTimer);
+    sfx('start');
     tick();
   }
 
@@ -124,6 +127,7 @@
       score += 10;
       speedMs = Math.max(60, speedMs - 2);
       placeFood();
+      sfx('eat');
     } else {
       snake.pop();
     }
@@ -136,6 +140,7 @@
   function die() {
     running = false;
     gameOver = true;
+    sfx('lose');
     if (score > highScore) {
       highScore = score;
       localStorage.setItem(hsKey(), highScore);
@@ -197,6 +202,7 @@
     if (!running) return;
     paused = !paused;
     pauseBtn.textContent = paused ? 'RESUME' : 'PAUSE';
+    sfx('pause');
     if (!paused) tick();
   }
 

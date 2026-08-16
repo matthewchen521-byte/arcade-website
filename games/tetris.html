@@ -11,7 +11,10 @@
 <header class="site-header">
   <a href="../index.html" class="logo">🕹️ NEON ARCADE</a>
   <span class="game-title">🧱 TETRIS</span>
-  <a href="../index.html" class="back-link">← BACK</a>
+  <div class="header-right">
+    <button class="mute-btn" id="muteBtn" aria-label="toggle sound">🔊</button>
+    <a href="../index.html" class="back-link">← BACK</a>
+  </div>
 </header>
 
 <main>
@@ -63,6 +66,7 @@
 
 <footer>Clear horizontal lines to score. Speed increases every level.</footer>
 
+<script src="../js/sound.js"></script>
 <script src="../js/tetris.js"></script>
 </body>
 </html>

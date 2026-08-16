@@ -11,6 +11,7 @@
 
 <header class="site-header">
   <a href="index.html" class="logo">🕹️ NEON ARCADE</a>
+  <button class="mute-btn" id="muteBtn" aria-label="toggle sound">🔊</button>
 </header>
 
 <main>
@@ -69,5 +70,12 @@
   Built with <span class="heart">♥</span> for arcade lovers &mdash; use arrow keys / WASD to play.
 </footer>
 
+<script src="js/sound.js"></script>
+<script>
+  document.querySelectorAll('.card .btn').forEach(btn => {
+    btn.addEventListener('mouseenter', () => window.ArcadeSound && ArcadeSound.sfx.select());
+    btn.addEventListener('click', () => window.ArcadeSound && ArcadeSound.sfx.start());
+  });
+</script>
 </body>
 </html>

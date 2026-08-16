@@ -63,6 +63,9 @@
   const PADDLE_W = 90, PADDLE_H = 14;
   let paddle, balls, bricks, score, lives, level, running, paused, gameOver, keysLeft, keysRight, timeLeft;
 
+  function sfx(name) { if (window.ArcadeSound) ArcadeSound.sfx[name](); }
+  function paddleSfx() { if (window.ArcadeSound) ArcadeSound.beep({ freq: 320, duration: 0.06, type: 'square', volume: 0.1 }); }
+
   function buildBricks() {
     bricks = [];
     for (let r = 0; r < ROWS; r++) {
@@ -116,6 +119,7 @@
     buildBricks();
     resetBalls();
     updateStats();
+    sfx('levelUp');
   }
 
   function loseLife() {
@@ -128,6 +132,7 @@
     if (lives <= 0) {
       endGame(false);
     } else {
+      sfx('thud');
       resetBalls();
     }
   }
@@ -135,6 +140,7 @@
   function endGame(won) {
     running = false;
     gameOver = true;
+    sfx(won ? 'win' : 'lose');
     if (score > highScore) {
       highScore = score;
       localStorage.setItem(hsKey(), highScore);
@@ -149,9 +155,9 @@
     ball.x += ball.vx;
     ball.y += ball.vy;
 
-    if (ball.x - ball.r < 0) { ball.x = ball.r; ball.vx *= -1; }
-    if (ball.x + ball.r > W) { ball.x = W - ball.r; ball.vx *= -1; }
-    if (ball.y - ball.r < 0) { ball.y = ball.r; ball.vy *= -1; }
+    if (ball.x - ball.r < 0) { ball.x = ball.r; ball.vx *= -1; sfx('bounce'); }
+    if (ball.x + ball.r > W) { ball.x = W - ball.r; ball.vx *= -1; sfx('bounce'); }
+    if (ball.y - ball.r < 0) { ball.y = ball.r; ball.vy *= -1; sfx('bounce'); }
 
     if (ball.y + ball.r > H) return 'lost';
 
@@ -163,6 +169,7 @@
       ball.vx = speed * Math.sin(angle);
       ball.vy = -Math.abs(speed * Math.cos(angle));
       ball.y = paddle.y - ball.r;
+      paddleSfx();
     }
 
     for (const b of bricks) {
@@ -177,6 +184,7 @@
           balls.push({ x: b.x + b.w / 2, y: b.y + b.h / 2, r: 7, vx: (Math.random() > 0.5 ? 1 : -1) * (3 + level * 0.2), vy: -(3 + level * 0.2) });
         }
         updateStats();
+        sfx('hit');
         break;
       }
     }
@@ -263,6 +271,7 @@
     running = true; paused = false;
     pauseBtn.textContent = 'PAUSE';
     lastTs = 0;
+    sfx('start');
     requestAnimationFrame(loop);
   }
 
@@ -270,6 +279,7 @@
     if (!running) return;
     paused = !paused;
     pauseBtn.textContent = paused ? 'RESUME' : 'PAUSE';
+    sfx('pause');
   }
 
   document.addEventListener('keydown', e => {

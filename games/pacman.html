@@ -11,7 +11,10 @@
 <header class="site-header">
   <a href="../index.html" class="logo">🕹️ NEON ARCADE</a>
   <span class="game-title">👻 PAC-CHOMP</span>
-  <a href="../index.html" class="back-link">← BACK</a>
+  <div class="header-right">
+    <button class="mute-btn" id="muteBtn" aria-label="toggle sound">🔊</button>
+    <a href="../index.html" class="back-link">← BACK</a>
+  </div>
 </header>
 
 <main>
@@ -56,6 +59,7 @@
 
 <footer>Power pellets (big dots) turn ghosts blue &mdash; chomp them for bonus points.</footer>
 
+<script src="../js/sound.js"></script>
 <script src="../js/pacman.js"></script>
 </body>
 </html>

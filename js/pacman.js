@@ -79,6 +79,14 @@
     timeRowEl.style.display = currentGameMode === 'timeattack' ? 'flex' : 'none';
   }
 
+  function sfx(name, arg) { if (window.ArcadeSound) ArcadeSound.sfx[name](arg); }
+  let wakaToggle = false;
+  function chompSfx() {
+    if (!window.ArcadeSound) return;
+    wakaToggle = !wakaToggle;
+    ArcadeSound.beep({ freq: wakaToggle ? 300 : 400, duration: 0.045, type: 'square', volume: 0.08 });
+  }
+
   let maze, dotsTotal, dotsEaten, score, lives, level, running, paused, gameOver;
   let pacman, ghosts, frightTimer, frightDuration, modeIdx, modeElapsed, comboMultiplier;
   let deathPause, levelUpPause, lastTs, levelTimer;
@@ -277,10 +285,11 @@
       if (cell === '.' || cell === 'o') {
         maze[row][col] = ' ';
         dotsEaten++;
-        if (cell === '.') { score += 10; }
+        if (cell === '.') { score += 10; chompSfx(); }
         else {
           score += 50;
           activateFright();
+          sfx('powerup');
         }
         updateStats();
         if (dotsEaten >= dotsTotal) { triggerLevelUp(); return; }
@@ -312,6 +321,7 @@
       updateStats();
     }
     levelUpPause = 1.6;
+    sfx('levelUp');
   }
 
   function doLevelUp() {
@@ -333,6 +343,7 @@
           score += 200 * comboMultiplier;
           comboMultiplier = Math.min(8, comboMultiplier * 2);
           updateStats();
+          sfx('score');
         } else {
           loseLife();
           return;
@@ -344,6 +355,7 @@
   function loseLife() {
     lives--;
     updateStats();
+    sfx('hit');
     if (lives <= 0) {
       endGame(false);
     } else {
@@ -354,6 +366,7 @@
   function endGame(won) {
     running = false;
     gameOver = true;
+    sfx(won ? 'win' : 'lose');
     if (score > highScore) {
       highScore = score;
       localStorage.setItem(hsKey(), highScore);
@@ -534,6 +547,7 @@
     running = true; paused = false;
     pauseBtn.textContent = 'PAUSE';
     lastTs = 0;
+    sfx('start');
     requestAnimationFrame(loop);
   }
 
@@ -541,6 +555,7 @@
     if (!running) return;
     paused = !paused;
     pauseBtn.textContent = paused ? 'RESUME' : 'PAUSE';
+    sfx('pause');
   }
 
   function setDir(x, y) {

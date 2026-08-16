@@ -53,6 +53,8 @@
 
   let board, current, next, score, lines, level, dropInterval, running, paused, gameOver, lastTime, acc, elapsed;
 
+  function sfx(name, arg) { if (window.ArcadeSound) ArcadeSound.sfx[name](arg); }
+
   function newPiece() {
     const type = KEYS[Math.floor(Math.random() * KEYS.length)];
     const cells = SHAPES[type].map(([x, y]) => ({ x: x + 3, y }));
@@ -135,9 +137,12 @@
       const points = [0, 100, 300, 500, 800][cleared] * level;
       score += points;
       lines += cleared;
+      const oldLevel = level;
       level = 1 + Math.floor(lines / 10);
       dropInterval = Math.max(90, 800 - (level - 1) * 65);
       updateStats();
+      sfx('lineClear', cleared);
+      if (level > oldLevel) sfx('levelUp');
       if (currentMode === 'sprint40' && lines >= 40) {
         endGame(true);
       }
@@ -165,6 +170,7 @@
     if (!collides(rotated)) {
       current.cells = rotated;
       draw();
+      sfx('rotate');
     }
   }
 
@@ -172,6 +178,7 @@
     while (move(0, 1)) {}
     lockPiece();
     draw();
+    sfx('thud');
   }
 
   function softDrop() {
@@ -184,6 +191,7 @@
   function endGame(won) {
     running = false;
     gameOver = true;
+    sfx(won ? 'win' : 'lose');
     if (score > highScore) {
       highScore = score;
       localStorage.setItem(hsKey(), highScore);
@@ -299,6 +307,7 @@
     running = true; paused = false;
     pauseBtn.textContent = 'PAUSE';
     lastTime = 0; acc = 0;
+    sfx('start');
     requestAnimationFrame(loop);
   }
 
@@ -306,6 +315,7 @@
     if (!running) return;
     paused = !paused;
     pauseBtn.textContent = paused ? 'RESUME' : 'PAUSE';
+    sfx('pause');
   }
 
   document.addEventListener('keydown', e => {
@@ -313,8 +323,8 @@
     if (['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k)) e.preventDefault();
     if (!running && !gameOver && ['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k)) { start(); return; }
     if (!running || paused) { if (k === 'p') togglePause(); return; }
-    if (k === 'arrowleft') move(-1, 0);
-    else if (k === 'arrowright') move(1, 0);
+    if (k === 'arrowleft') { if (move(-1, 0)) sfx('move'); }
+    else if (k === 'arrowright') { if (move(1, 0)) sfx('move'); }
     else if (k === 'arrowdown') softDrop();
     else if (k === 'arrowup') rotate();
     else if (k === ' ') hardDrop();

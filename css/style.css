@@ -69,6 +69,22 @@ a { color: inherit; }
 }
 .back-link:hover { background: var(--pink); color: #000; box-shadow: 0 0 12px var(--pink); }
 
+.header-right { display: flex; align-items: center; gap: 0.6rem; }
+
+.mute-btn {
+  background: transparent;
+  border: 2px solid var(--cyan);
+  color: var(--cyan);
+  border-radius: 6px;
+  width: 2.4rem;
+  height: 2.4rem;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: all .15s;
+}
+.mute-btn:hover { background: var(--cyan); color: #000; box-shadow: 0 0 12px var(--cyan); }
+
 .game-title {
   font-family: 'Press Start 2P', monospace;
   font-size: 0.9rem;

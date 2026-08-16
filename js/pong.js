@@ -44,6 +44,9 @@
   let p1, p2, ball, score1, score2, running, paused, gameOver, twoPlayer;
   let keys = {};
 
+  function sfx(name) { if (window.ArcadeSound) ArcadeSound.sfx[name](); }
+  function paddleSfx() { if (window.ArcadeSound) ArcadeSound.beep({ freq: 300, duration: 0.055, type: 'square', volume: 0.1 }); }
+
   function speedMultiplier() { return currentMode === 'speedsurge' ? 1.22 : 1.05; }
 
   function resetBall(dir) {
@@ -75,6 +78,7 @@
   function endGame() {
     running = false;
     gameOver = true;
+    sfx('win');
     const winner = score1 > score2 ? 'PLAYER 1' : (twoPlayer ? 'PLAYER 2' : 'CPU');
     overTitle.textContent = `${winner} WINS!`;
     finalScoreEl.textContent = `${score1} : ${score2}`;
@@ -105,8 +109,8 @@
       if (ball.y < -ball.r) ball.y = H + ball.r;
       if (ball.y > H + ball.r) ball.y = -ball.r;
     } else {
-      if (ball.y - ball.r < 0) { ball.y = ball.r; ball.vy *= -1; }
-      if (ball.y + ball.r > H) { ball.y = H - ball.r; ball.vy *= -1; }
+      if (ball.y - ball.r < 0) { ball.y = ball.r; ball.vy *= -1; sfx('bounce'); }
+      if (ball.y + ball.r > H) { ball.y = H - ball.r; ball.vy *= -1; sfx('bounce'); }
     }
 
     const mult = speedMultiplier();
@@ -116,6 +120,7 @@
       ball.vx = Math.abs(spd * Math.cos(hit * 0.6));
       ball.vy = spd * Math.sin(hit * 0.9);
       ball.x = p1.x + p1.w + ball.r;
+      paddleSfx();
     }
     if (ball.vx > 0 && ball.x + ball.r >= p2.x && ball.x + ball.r <= p2.x + p2.w && ball.y >= p2.y && ball.y <= p2.y + p2.h) {
       const hit = (ball.y - (p2.y + p2.h / 2)) / (p2.h / 2);
@@ -123,10 +128,11 @@
       ball.vx = -Math.abs(spd * Math.cos(hit * 0.6));
       ball.vy = spd * Math.sin(hit * 0.9);
       ball.x = p2.x - ball.r;
+      paddleSfx();
     }
 
-    if (ball.x < -20) { score2++; updateStats(); if (score2 >= WIN_SCORE) return endGame(); resetBall(1); }
-    if (ball.x > W + 20) { score1++; updateStats(); if (score1 >= WIN_SCORE) return endGame(); resetBall(-1); }
+    if (ball.x < -20) { score2++; updateStats(); sfx('score'); if (score2 >= WIN_SCORE) return endGame(); resetBall(1); }
+    if (ball.x > W + 20) { score1++; updateStats(); sfx('score'); if (score1 >= WIN_SCORE) return endGame(); resetBall(-1); }
   }
 
   function draw() {
@@ -170,6 +176,7 @@
     overOverlay.classList.add('hidden');
     running = true; paused = false;
     pauseBtn.textContent = 'PAUSE';
+    sfx('start');
     requestAnimationFrame(loop);
   }
 
@@ -177,6 +184,7 @@
     if (!running) return;
     paused = !paused;
     pauseBtn.textContent = paused ? 'RESUME' : 'PAUSE';
+    sfx('pause');
   }
 
   document.addEventListener('keydown', e => {

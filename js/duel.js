@@ -11,6 +11,8 @@
   const DEATH_ANIM_DURATION = 0.7;
   const SHIELD_BREAK_DURATION = 3.0;
 
+  function sfx(name) { if (window.ArcadeSound) ArcadeSound.sfx[name](); }
+
   // sword swing angles, in radians, local to facing direction (0 = pointing straight forward)
   const SWING_RAISED = -1.15;   // wound up, raised behind/above the shoulder
   const SWING_IMPACT = 0.15;    // where the blade lands during the active hit window
@@ -184,6 +186,7 @@
     victoryTimer = VICTORY_DURATION[currentMode] || 2.2;
     victoryElapsed = 0;
     roundMessage = '';
+    sfx('win');
     if (currentMode === 'classic') spawnConfetti();
     if (currentMode === 'frenzy') spawnSpeedLines();
   }
@@ -315,6 +318,7 @@
       attacker.hp = Math.max(0, attacker.hp - dmg);
       const pushDir = Math.sign(attacker.x - defender.x) || -attacker.facing;
       attacker.x = clampArena(attacker.x + pushDir * KNOCKBACK_HIT);
+      sfx('clash');
       if (attacker.hp <= 0) {
         attacker.state = 'dying'; attacker.timer = 0; attacker.deathDir = pushDir;
       } else {
@@ -336,13 +340,16 @@
       defender.timer = BLOCK_STUN;
       defender.x = clampArena(defender.x + pushDir * KNOCKBACK_BLOCK);
       defender.shieldIntegrity = Math.max(0, defender.shieldIntegrity - 0.22);
+      sfx('block');
       if (defender.shieldIntegrity <= 0 && !defender.shieldBroken) {
         defender.shieldBroken = true;
         defender.shieldBreakTimer = SHIELD_BREAK_DURATION;
+        sfx('shatter');
       }
     } else {
       defender.hp = Math.max(0, defender.hp - dmg);
       defender.x = clampArena(defender.x + pushDir * KNOCKBACK_HIT);
+      sfx('clash');
       if (defender.hp <= 0) {
         defender.state = 'dying'; defender.timer = 0; defender.deathDir = pushDir;
       } else {
@@ -374,6 +381,7 @@
     } else if (f.charId === 'guardian') {
       f.state = 'special'; f.timer = 0; f.specialKind = 'counter';
     }
+    sfx('special');
   }
 
   function stepFighter(f, opp, input, dt) {
@@ -451,7 +459,7 @@
 
     if (input.block && f.rageTimer <= 0 && !f.shieldBroken) { f.state = 'block'; return; }
     if (input.special && f.specialTimer <= 0) { activateSpecial(f); return; }
-    if (input.attack) { f.state = 'attack'; f.timer = 0; f.hasHit = false; return; }
+    if (input.attack) { f.state = 'attack'; f.timer = 0; f.hasHit = false; sfx('swing'); return; }
 
     let dx = 0;
     if (input.left) dx -= 1;
@@ -470,6 +478,7 @@
     if (winner === 1) { wins1++; roundMessage = 'PLAYER 1 WINS ROUND ' + round; }
     else { wins2++; roundMessage = 'PLAYER 2 WINS ROUND ' + round; }
     updateStats();
+    sfx('score');
     roundPause = 1.5;
   }
 
@@ -901,6 +910,7 @@
     running = true; paused = false;
     pauseBtn.textContent = 'PAUSE';
     lastTs = 0;
+    sfx('start');
     requestAnimationFrame(loop);
   }
 
@@ -908,6 +918,7 @@
     if (!running) return;
     paused = !paused;
     pauseBtn.textContent = paused ? 'RESUME' : 'PAUSE';
+    sfx('pause');
   }
 
   const startKeys = ['a', 'd', 'w', 's', 'e', 'enter', 'arrowleft', 'arrowright', 'arrowup', 'arrowdown'];
