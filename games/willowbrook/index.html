@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Willowbrook — An Open World RPG</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>%E2%9A%94%EF%B8%8F</text></svg>" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="app">
+
+  <!-- Start / title screen -->
+  <div id="start-screen" class="overlay-screen">
+    <div class="title-card">
+      <h1>⚔️ Willowbrook</h1>
+      <p class="subtitle">an open world RPG</p>
+      <div class="start-buttons">
+        <button id="btn-new-game" class="btn btn-primary">New Game</button>
+        <button id="btn-continue" class="btn" disabled>Continue</button>
+      </div>
+      <div class="controls-hint">
+        <div><b>WASD / Arrows</b> — move</div>
+        <div><b>Space</b> — attack</div>
+        <div><b>E</b> — interact / talk</div>
+        <div><b>I</b> — inventory</div>
+        <div><b>Q</b> — quest log</div>
+        <div><b>Esc</b> — close panel</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game canvas -->
+  <canvas id="game-canvas" width="800" height="600"></canvas>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div id="hud-top-left">
+      <div class="bar-row">
+        <span class="bar-label">HP</span>
+        <div class="bar hp-bar"><div id="hp-fill" class="bar-fill"></div></div>
+        <span id="hp-text" class="bar-text"></span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">XP</span>
+        <div class="bar xp-bar"><div id="xp-fill" class="bar-fill"></div></div>
+        <span id="lvl-text" class="bar-text"></span>
+      </div>
+      <div id="gold-row">🪙 <span id="gold-text">0</span></div>
+    </div>
+    <div id="zone-title"></div>
+    <canvas id="minimap" width="150" height="150"></canvas>
+    <div id="hotbar-hint">I: Inventory &nbsp; Q: Quests &nbsp; E: Interact</div>
+  </div>
+
+  <!-- Toasts -->
+  <div id="toast-container"></div>
+
+  <!-- Interact prompt -->
+  <div id="interact-prompt" class="hidden">Press E</div>
+
+  <!-- Dialogue box -->
+  <div id="dialogue-box" class="panel hidden">
+    <div id="dialogue-speaker"></div>
+    <div id="dialogue-text"></div>
+    <div id="dialogue-shop" class="hidden"></div>
+    <div id="dialogue-actions">
+      <button id="dialogue-next" class="btn btn-primary">Continue ▸</button>
+    </div>
+  </div>
+
+  <!-- Inventory panel -->
+  <div id="inventory-panel" class="panel hidden">
+    <div class="panel-header"><span>🎒 Inventory</span><button class="close-btn" data-close="inventory-panel">✕</button></div>
+    <div id="equip-row"></div>
+    <div id="inventory-grid"></div>
+  </div>
+
+  <!-- Quest log panel -->
+  <div id="quest-panel" class="panel hidden">
+    <div class="panel-header"><span>📜 Quest Log</span><button class="close-btn" data-close="quest-panel">✕</button></div>
+    <div id="quest-list"></div>
+  </div>
+
+  <!-- Death overlay -->
+  <div id="death-screen" class="overlay-screen hidden">
+    <div class="title-card">
+      <h1>You Have Fallen</h1>
+      <p class="subtitle">Willowbrook's healers carry you home...</p>
+    </div>
+  </div>
+
+  <!-- Victory banner -->
+  <div id="victory-banner" class="hidden">
+    <div>🏆 Hero of Willowbrook 🏆</div>
+    <div class="victory-sub">You have completed the tale of Shadowfang Cavern.</div>
+  </div>
+
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
